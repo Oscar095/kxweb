@@ -5,6 +5,7 @@ import { attachDynamicPriceBehavior } from './components/product-item.js';
 import { renderCartDrawer } from './components/cart-drawer.js';
 import { cartService } from './services/cart-service.js';
 import { formatMoney } from './utils/format.js';
+import { bfBeforePrice } from './utils/blackfriday.js';
 
 console.log('[KosXpress] app.js?v=38.0 (módulo) cargado');
 window._inventoryCache = window._inventoryCache || new Map();
@@ -33,11 +34,13 @@ function renderBestSellers(products, mount) {
     const totalConIva = Math.round(totalPerBox * 1.19);
     const imgSrc = (Array.isArray(p.images) && p.images[0]) || p.image || '/images/placeholder.svg';
     const skuAttr = p.codigo_siesa || p.sku || p.SKU || p.item_ext || p.codigo || '';
+    const bfBefore = bfBeforePrice(totalConIva);
     return `
       <article class="bs-card" data-id="${p.id}" data-sku="${skuAttr}" style="opacity:1;">
         <div class="bs-card-visual" style="position:relative; cursor:pointer;" onclick="if(!event.target.closest('button') && !event.target.closest('input')) { window.location.href='/product?id=${p.id}'; }">
           <div class="out-of-stock-badge" style="display: none; position: absolute; bottom: 8px; right: 8px; background-color: var(--secondary, #f28c30); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px; z-index: 2; pointer-events: none; text-transform: uppercase; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">No disponible</div>
           <span class="bs-card-rank">#${idx + 1}</span>
+          <span class="bf-badge" aria-hidden="true">40%</span>
           <img class="bs-card-img" src="${imgSrc}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/images/placeholder.svg'">
           <span class="bs-card-flame">🔥</span>
         </div>
@@ -46,7 +49,8 @@ function renderBestSellers(products, mount) {
             <h3 class="bs-card-name">${p.name}</h3>
           </a>
           <p class="price bs-card-price" data-base-price="${unitPrice}" data-cantidad="${cantidadNum ?? ''}" data-codigo="${skuAttr}">
-            $${formatMoney(totalConIva)}<span class="bs-per-box"> / caja</span> <span style="font-size:0.65rem;color:#4CAF50;font-weight:600;">IVA incluido</span>
+            <span class="bf-price-old"><span class="bf-price-label">Antes</span>$${formatMoney(bfBefore)}</span>
+            <span class="bf-price-now"><span class="bf-price-label">Ahora</span>$${formatMoney(totalConIva)}</span><span class="bs-per-box"> / caja</span> <span style="font-size:0.65rem;color:#4CAF50;font-weight:600;">IVA incluido</span>
           </p>
           <div class="bs-card-actions">
             <div class="qty-control-premium" style="width: 105px; flex-shrink: 0; height: 36px;">

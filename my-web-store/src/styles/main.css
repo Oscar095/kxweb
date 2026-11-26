@@ -6531,3 +6531,598 @@ img.bs-card-img {
 	background-color: #f1f5f9;
 	color: var(--primary);
 }
+
+/* =========================================================================
+   BLACK FRIDAY KOS — tema y descuentos visuales
+   Todo lo de aquí abajo vive bajo html.bf-theme, que se activa solo por
+   fecha (ver src/utils/blackfriday.js). Fuera de la ventana de fechas no
+   hace nada. Para probar en local: agregar ?bf=1 a la URL (o ?bf=0 para
+   forzar apagado) — el override queda guardado en localStorage mientras
+   navegas dentro del sitio.
+   ========================================================================= */
+
+/* Encabezados: el sitio los fuerza a negro puro (#000) globalmente (línea ~675),
+   lo cual los deja invisibles sobre el fondo oscuro de Black Friday.
+   Solo se corrige en las páginas de tienda (bf-shop): las demás páginas
+   (Nosotros, Contáctanos, Personalizar, Canal Ético...) usan colores de
+   título fijos sobre fondos claros propios y no reciben este tema oscuro. */
+html.bf-theme.bf-shop h1,
+html.bf-theme.bf-shop h2,
+html.bf-theme.bf-shop h3,
+html.bf-theme.bf-shop h4,
+html.bf-theme.bf-shop h5,
+html.bf-theme.bf-shop h6 {
+	color: var(--text-main);
+}
+
+/* --- Badge de descuento sobre la imagen del producto (oculto fuera de BF) --- */
+.bf-badge {
+	display: none;
+}
+
+html.bf-theme .bf-badge {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 11;
+	background: linear-gradient(135deg, #F28C30 0%, #e56d0d 100%);
+	color: #0b0f1a;
+	font-family: 'Outfit', sans-serif;
+	font-weight: 900;
+	font-size: 1.5rem;
+	letter-spacing: 0.3px;
+	line-height: 1;
+	padding: 11px 20px;
+	min-width: 72px;
+	border-radius: 999px 10px 999px 10px;
+	box-shadow: 0 6px 18px rgba(242, 140, 48, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+	pointer-events: none;
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 560px) {
+	html.bf-theme .bf-badge {
+		font-size: 1.2rem;
+		padding: 8px 15px;
+		min-width: 58px;
+		top: 8px;
+		right: 8px;
+	}
+}
+
+html.bf-theme .bs-card-flame {
+	display: none;
+}
+
+/* --- Precio antes/ahora --- */
+.bf-price-old {
+	display: none;
+}
+
+html.bf-theme .bf-price-old {
+	display: block;
+	color: #94a3b8;
+	font-size: 0.78em;
+	font-weight: 500;
+	text-decoration: line-through;
+	margin: 0 0 1px;
+	opacity: 0.85;
+}
+
+html.bf-theme .bf-price-now,
+html.bf-theme .price-amount.bf-price-now {
+	color: #ff9a3d;
+	font-weight: 800;
+	text-shadow: 0 0 16px rgba(255, 154, 61, 0.35);
+}
+
+html.bf-theme .pd-comp-price .bf-price-old {
+	display: inline;
+	margin-right: 4px;
+}
+
+/* Etiquetas "Antes" / "Ahora" para que el descuento se entienda sin ambigüedad */
+.bf-price-label {
+	display: none;
+}
+
+html.bf-theme .bf-price-label {
+	display: inline-block;
+	font-size: 0.62em;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+	margin-right: 4px;
+	text-decoration: none;
+}
+
+html.bf-theme .bf-price-old .bf-price-label {
+	color: #7d8aa3;
+}
+
+html.bf-theme .bf-price-now .bf-price-label,
+html.bf-theme .price-amount.bf-price-now .bf-price-label {
+	color: #ff9a3d;
+	opacity: 0.9;
+}
+
+/* --- Esqueleto de colores oscuros (azul oscuro / negro) ---
+   Restringido a bf-shop: estas variables las usan también las hojas de
+   estilo propias de otras páginas (Nosotros, Personalizar, Canal Ético...),
+   así que redefinirlas globalmente les cambiaba el color del texto sin
+   haberles dado un fondo oscuro a juego. */
+html.bf-theme.bf-shop {
+	--bg-main: #060a14;
+	--text-main: #eef2f8;
+	--muted: #9aa7bd;
+	--glass-bg: rgba(15, 20, 35, 0.72);
+	--glass-border: rgba(255, 255, 255, 0.08);
+	--glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+}
+
+html.bf-theme.bf-shop body {
+	background: radial-gradient(circle at top left, #0d1b33 0%, #060a14 45%, #0a0a0a 100%);
+	background-attachment: fixed;
+	color: var(--text-main);
+}
+
+html.bf-theme.bf-shop .orb-blue {
+	background: radial-gradient(circle, rgba(0, 159, 227, 0.9) 0%, rgba(0, 159, 227, 0) 65%);
+	opacity: 0.22;
+}
+
+html.bf-theme.bf-shop .orb-orange {
+	background: radial-gradient(circle, rgba(242, 140, 48, 1) 0%, rgba(242, 140, 48, 0) 65%);
+	opacity: 0.28;
+}
+
+/* Header */
+html.bf-theme .free-shipping-bar {
+	background: linear-gradient(135deg, #0b1220 0%, #060a14 100%);
+	color: #ff9a3d;
+	border-bottom: 1px solid rgba(242, 140, 48, 0.25);
+}
+
+html.bf-theme .announcement-bar {
+	background: linear-gradient(135deg, #e56d0d 0%, #F28C30 100%);
+	color: #0b0f1a;
+	font-weight: 800;
+	text-shadow: none;
+}
+
+html.bf-theme .announce-item {
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+}
+
+html.bf-theme .header-glass-pill,
+html.bf-theme .header-glass-pill::before {
+	background: #070b16;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+	box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+html.bf-theme .logo {
+	color: #fff;
+}
+
+/* Logo KOS del menú y del footer: blanco sólido, sin sombras ni glow */
+html.bf-theme .logo-img,
+html.bf-theme .footer-logo {
+	filter: brightness(0) invert(1);
+}
+
+html.bf-theme .nav a {
+	color: #dbe3f0;
+}
+
+html.bf-theme .nav a.is-active,
+html.bf-theme .nav a:hover {
+	color: #ff9a3d;
+	background: rgba(255, 255, 255, 0.05);
+	text-shadow: 0 0 12px rgba(242, 140, 48, 0.5);
+}
+
+html.bf-theme .nav-dropdown-content {
+	background-color: #0b1220;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+html.bf-theme .nav-link-sub {
+	color: #dbe3f0;
+}
+
+html.bf-theme .nav-dropdown-content .nav-link-sub:hover {
+	background-color: rgba(255, 255, 255, 0.06);
+	color: #ff9a3d;
+}
+
+html.bf-theme .search input {
+	background: #0b1220;
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Hero */
+html.bf-theme .hero-content-normal {
+	display: none;
+}
+
+.hero-content-bf {
+	display: none;
+}
+
+html.bf-theme .hero-content-bf {
+	display: block;
+}
+
+html.bf-theme .hero-inner-glass {
+	background: linear-gradient(160deg, rgba(10, 14, 26, 0.9) 0%, rgba(6, 10, 20, 0.95) 100%);
+	border: 1px solid rgba(242, 140, 48, 0.25);
+	box-shadow: 0 10px 50px rgba(242, 140, 48, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+}
+
+html.bf-theme .hero::before {
+	background: linear-gradient(120deg, rgba(242, 140, 48, 0.08) 0%, rgba(242, 140, 48, 0) 50%, rgba(0, 159, 227, 0.08) 100%);
+	background-size: 200% 200%;
+}
+
+.bf-hero-tag {
+	display: inline-block;
+	background: rgba(242, 140, 48, 0.12);
+	color: #ff9a3d;
+	border: 1px solid rgba(242, 140, 48, 0.35);
+	padding: 6px 16px;
+	border-radius: 20px;
+	font-weight: 700;
+	font-size: 0.9rem;
+	letter-spacing: 0.3px;
+	margin-bottom: 18px;
+}
+
+.bf-hero-title {
+	font-family: 'Outfit', sans-serif;
+	font-size: 4.2rem;
+	font-weight: 900;
+	line-height: 1.05;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	margin: 0 0 8px;
+	color: #ffffff;
+	text-shadow: 0 0 24px rgba(242, 140, 48, 0.35);
+}
+
+.bf-hero-title-accent {
+	color: #ff9a3d;
+	text-shadow: 0 0 30px rgba(242, 140, 48, 0.7);
+}
+
+.bf-hero-pct {
+	font-family: 'Outfit', sans-serif;
+	font-size: 2.6rem;
+	font-weight: 900;
+	color: #ffffff;
+	background: linear-gradient(135deg, #ffffff 0%, #ff9a3d 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	margin: 0 0 16px;
+}
+
+html.bf-theme .hero-content-bf p {
+	color: rgba(255, 255, 255, 0.75);
+}
+
+@media (max-width: 900px) {
+	.bf-hero-title {
+		font-size: 2.6rem;
+	}
+
+	.bf-hero-pct {
+		font-size: 1.8rem;
+	}
+}
+
+/* Secciones: catálogo, best sellers, beneficios, footer */
+html.bf-theme #catalog p,
+html.bf-theme .best-sellers-header p,
+html.bf-theme .benefit-card p {
+	color: var(--muted);
+}
+
+html.bf-theme .cat-btn {
+	background: #0b1220;
+	border-color: rgba(255, 255, 255, 0.08);
+	color: #dbe3f0;
+}
+
+html.bf-theme .bs-tag {
+	background: linear-gradient(135deg, #F28C30, #e56d0d);
+}
+
+html.bf-theme .bs-view-all {
+	color: #ff9a3d;
+	border-bottom-color: #ff9a3d;
+}
+
+html.bf-theme .benefits-section-wrap {
+	background: transparent;
+}
+
+html.bf-theme .benefit-card {
+	background: var(--glass-bg);
+	border-color: var(--glass-border);
+}
+
+html.bf-theme .site-footer {
+	background: #070b16;
+	border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+html.bf-theme .social-link {
+	background: rgba(255, 255, 255, 0.06);
+	color: #dbe3f0;
+}
+
+/* Tarjetas de producto (grid principal, best sellers, categorías) */
+html.bf-theme .v2-card {
+	background: #0e1526;
+	border-color: rgba(255, 255, 255, 0.08);
+}
+
+html.bf-theme .v2-card:hover {
+	box-shadow: 0 12px 32px rgba(242, 140, 48, 0.18);
+	border-color: rgba(242, 140, 48, 0.3);
+}
+
+html.bf-theme .v2-card-img-wrap {
+	background: #141b2e;
+}
+
+html.bf-theme .v2-card-name,
+html.bf-theme .v2-card-category {
+	color: #eef2f8;
+}
+
+html.bf-theme .v2-card-category {
+	color: var(--muted);
+}
+
+html.bf-theme .bs-card {
+	background: var(--glass-bg);
+}
+
+html.bf-theme .bs-card-visual {
+	background: #141b2e;
+}
+
+html.bf-theme .bs-card-name,
+html.bf-theme .bs-card-name-link {
+	color: #eef2f8;
+}
+
+html.bf-theme .v2-img-nav {
+	background: rgba(14, 21, 38, 0.85);
+	border-color: rgba(255, 255, 255, 0.1);
+	color: #eef2f8;
+}
+
+/* "Complementa tu compra" (ficha de producto): tarjetas blancas fijas
+   que quedaban con texto claro invisible al heredar --text-main oscuro->claro. */
+html.bf-theme.bf-shop .pd-comp-card {
+	background: #0e1526;
+	border-color: rgba(255, 255, 255, 0.08);
+}
+
+html.bf-theme.bf-shop .pd-comp-img {
+	background: #141b2e;
+}
+
+html.bf-theme.bf-shop .pd-comp-name {
+	color: #eef2f8;
+}
+
+/* Botón agregar: se mantiene legible en fondo oscuro */
+html.bf-theme .add-to-cart,
+html.bf-theme .v2-add-btn {
+	box-shadow: 0 4px 16px rgba(242, 140, 48, 0.25);
+}
+
+/* Textos con color gris fijo (no ligado al tema) que quedaban casi
+   invisibles sobre el fondo oscuro: ficha de producto y tarjetas.
+   Prioridad: legibilidad para público mayor — en blanco, sin matices. */
+html.bf-theme.bf-shop .pd-spec-value,
+html.bf-theme.bf-shop .pd-recommendations li,
+html.bf-theme.bf-shop .pd-brand-block p,
+html.bf-theme.bf-shop .pd-other-text,
+html.bf-theme.bf-shop .pd-subtitle {
+	color: #ffffff;
+}
+
+html.bf-theme.bf-shop .price-unit {
+	color: #ffffff;
+}
+
+html.bf-theme .menu-toggle {
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* --- Carrito (drawer): quedaba con fondo blanco fijo mientras sus textos
+   ya usan var(--text-main)/var(--muted), que en bf-shop pasan a ser claros
+   -> texto claro sobre fondo blanco, invisible. Se oscurece el drawer para
+   que esos mismos textos (ya correctos) se vuelvan legibles. */
+html.bf-theme.bf-shop .cart-drawer {
+	background: #0e1526;
+	border-left-color: rgba(255, 255, 255, 0.1);
+}
+
+html.bf-theme.bf-shop .cart-header {
+	border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+html.bf-theme.bf-shop .cart-header h2 {
+	color: #ffffff;
+}
+
+html.bf-theme.bf-shop .cart-footer {
+	background: #0b1220;
+	border-top-color: rgba(255, 255, 255, 0.08);
+	box-shadow: none;
+}
+
+html.bf-theme.bf-shop .cart-item {
+	background: rgba(255, 255, 255, 0.06) !important;
+	border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.bf-theme.bf-shop .qty-controls {
+	background: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.bf-theme.bf-shop .dec {
+	background: #141b2e !important;
+	border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+html.bf-theme .qty-control-premium {
+	background: #141b2e;
+	border-color: rgba(255, 255, 255, 0.1);
+}
+
+html.bf-theme .qty-input,
+html.bf-theme .v2-qty-input {
+	background: transparent;
+	color: #eef2f8;
+}
+
+/* --- Logo KOS en blanco para el hero de Black Friday --- */
+.hero-logo-kos-bf {
+	filter: brightness(0) invert(1);
+}
+
+/* --- Sello "40%" sobre el carrusel de productos del hero --- */
+.bf-carousel-stamp {
+	display: none;
+}
+
+html.bf-theme .bf-carousel-stamp {
+	display: block;
+	position: absolute;
+	top: -18px;
+	left: -10px;
+	width: 150px;
+	height: 150px;
+	z-index: 20;
+	transform: rotate(-12deg);
+	filter: drop-shadow(0 8px 20px rgba(242, 140, 48, 0.45));
+	animation: bf-stamp-float 3.5s ease-in-out infinite;
+	pointer-events: none;
+}
+
+@keyframes bf-stamp-float {
+	0%, 100% { transform: rotate(-12deg) translateY(0); }
+	50% { transform: rotate(-12deg) translateY(-8px); }
+}
+
+@media (max-width: 992px) {
+	html.bf-theme .bf-carousel-stamp {
+		width: 110px;
+		height: 110px;
+		top: -10px;
+		left: 0;
+	}
+}
+
+/* --- Widget de chat (Koski): no debe heredar los colores oscuros del sitio,
+   su fondo blanco es fijo y necesita texto oscuro siempre, con o sin BF --- */
+html.bf-theme .kos-welcome-bubble,
+html.bf-theme .kos-chatbot-window {
+	--text-main: #1e293b;
+	--muted: #64748b;
+}
+
+/* --- Menú móvil (panel deslizante): quedaba blanco traslúcido con texto
+   claro encima, casi ilegible. Se oscurece el panel completo. --- */
+html.bf-theme .nav {
+	background: rgba(8, 12, 24, 0.94);
+	border-right-color: rgba(255, 255, 255, 0.08);
+	box-shadow: 15px 0 50px rgba(0, 0, 0, 0.5);
+}
+
+html.bf-theme .nav a.is-active {
+	background: rgba(242, 140, 48, 0.15);
+	color: #ff9a3d;
+}
+
+html.bf-theme .menu-toggle {
+	background: rgba(255, 255, 255, 0.08);
+	border-color: rgba(255, 255, 255, 0.2);
+}
+
+html.bf-theme .nav-backdrop.open {
+	background: rgba(0, 0, 0, 0.55);
+}
+
+/* --- Filtros de catálogo (disponibilidad / orden) --- */
+html.bf-theme.bf-shop .products-filter-premium {
+	background: rgba(8, 12, 24, 0.8);
+	border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+html.bf-theme .filter-control-wrap {
+	background: linear-gradient(135deg, #009FE3 0%, #0077b6 100%);
+	border-color: rgba(255, 255, 255, 0.18);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 159, 227, 0.35);
+}
+
+html.bf-theme .filter-control-wrap:hover,
+html.bf-theme .filter-control-wrap:focus-within {
+	background: linear-gradient(135deg, #F28C30 0%, #e56d0d 100%);
+	border-color: rgba(255, 255, 255, 0.28);
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 2px 10px rgba(242, 140, 48, 0.4);
+}
+
+html.bf-theme .dropdown-selected-label,
+html.bf-theme .filter-label-icon,
+html.bf-theme .premium-select-ui {
+	color: #fff;
+}
+
+html.bf-theme .dropdown-list {
+	background: #0b1220;
+	border-color: rgba(255, 255, 255, 0.1);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+html.bf-theme .dropdown-list li {
+	color: #dbe3f0;
+}
+
+html.bf-theme .dropdown-list li:hover {
+	background: rgba(242, 140, 48, 0.15);
+	color: #ff9a3d;
+}
+
+html.bf-theme .dropdown-list li.is-selected {
+	color: #ff9a3d;
+}
+
+html.bf-theme .glass-segmented-control {
+	background: rgba(255, 255, 255, 0.06);
+}
+
+html.bf-theme .segment-pill {
+	color: #9aa7bd;
+}
+
+html.bf-theme .segment-pill.active {
+	color: #0b0f1a;
+}
+
+html.bf-theme .segment-indicator {
+	background: linear-gradient(135deg, #F28C30, #e56d0d);
+}

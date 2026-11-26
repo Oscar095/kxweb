@@ -55,7 +55,7 @@
   </script>
   <link rel="preconnect" href="https://datalakekos.blob.core.windows.net">
   <link rel="dns-prefetch" href="https://datalakekos.blob.core.windows.net">
-  <link rel="stylesheet" href="/styles/main.css?v=43.0">
+  <link rel="stylesheet" href="/styles/main.css?v=47.0">
   <link rel="stylesheet" href="styles/personalizados.css?v=25.0">
   <script type="application/ld+json">
   {
@@ -119,13 +119,10 @@
 
       <section id="hero" class="hero">
         <div class="hero-inner-glass reveal">
-          <div class="hero-content">
+          <div class="hero-content hero-content-normal">
             <div class="hero-logos">
               <img src="/images/logos/LOGOKOS.png" alt="Logo KOS" class="hero-logo hero-logo-kos" loading="eager"
                 fetchpriority="high">
-              <span class="hero-logo-divider" aria-hidden="true"></span>
-              <img src="/images/logos/LOGO%20KOS%20XPRESS.png" alt="Logo Kosxpress"
-                class="hero-logo hero-logo-kosxpress" loading="eager" fetchpriority="high">
             </div>
             <h1 class="gradient-text-blue"><span id="hero-word-anchor">Soluciones</span> Ideales en Empaques</h1>
             <p>Empaques ecoamigables adaptados a tu negocio. Acompañamos a grandes industrias a gran
@@ -142,7 +139,38 @@
               </button>
             </div>
           </div>
+          <div class="hero-content hero-content-bf">
+            <div class="hero-logos">
+              <img src="/images/logos/LOGOKOS.png" alt="Logo KOS" class="hero-logo hero-logo-kos hero-logo-kos-bf" loading="eager">
+            </div>
+            <h1 class="bf-hero-title">BLACK FRIDAY <span class="bf-hero-title-accent">KOS</span></h1>
+            <p class="bf-hero-pct">40% de descuento</p>
+            <p>Aprovecha todo el fin de semana, válido hasta el 30 de noviembre. Descuento aplicado
+              automáticamente en toda la tienda virtual.</p>
+            <div class="hero-actions">
+              <button class="btn-naranja cta-pulse-naranja" onclick="window.location.href='/products'">Comprar ahora
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
           <div class="hero-carousel-right">
+            <div class="bf-carousel-stamp" aria-hidden="true">
+              <svg viewBox="0 0 200 200" width="100%" height="100%">
+                <circle cx="100" cy="100" r="92" fill="url(#bfStampGradient)" />
+                <circle cx="100" cy="100" r="92" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 7" opacity="0.65" />
+                <defs>
+                  <linearGradient id="bfStampGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffb04d" />
+                    <stop offset="100%" stop-color="#e56d0d" />
+                  </linearGradient>
+                </defs>
+                <text x="100" y="92" text-anchor="middle" fill="#0b0f1a" font-family="Outfit, sans-serif" font-weight="900" font-size="58">40%</text>
+                <text x="100" y="130" text-anchor="middle" fill="#0b0f1a" font-family="Outfit, sans-serif" font-weight="800" font-size="24" letter-spacing="2">OFF</text>
+              </svg>
+            </div>
             <div class="product-rotator">
               <!-- Carousel Items -->
               <div class="rotator-item active">

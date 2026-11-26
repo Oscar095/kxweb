@@ -2,8 +2,11 @@ import { initChatbot } from './chatbot.js';
 import { SITE_CONFIG } from '../utils/config.js';
 import { initPromoPopup } from './promo-popup.js?v=999';
 import { getLangSwitchUrl } from '../utils/lang-switch.js';
+import { isBlackFridayActive, applyBlackFridayTheme } from '../utils/blackfriday.js';
 
 export function renderHeader(container) {
+  applyBlackFridayTheme();
+  const bfActive = isBlackFridayActive();
   const langSwitchHref = getLangSwitchUrl(location.pathname, location.search);
   const currentUrl = location.pathname + location.search;
   const langSwitcherHtml = SITE_CONFIG.EN_SITE_ENABLED ? `
@@ -20,8 +23,12 @@ export function renderHeader(container) {
             <a href="${langSwitchHref}" class="lang-switch-item" role="menuitem">English</a>
           </div>
         </div>` : '';
-  // Inicializar Popup Promocional lo antes posible
-  try { initPromoPopup(); } catch(e) { console.error('[Promo] Error de inicio:', e); }
+  // Inicializar Popup Promocional lo antes posible.
+  // Durante Black Friday se omite: mostrar un popup de "25% OFF" sobre un
+  // banner de "40% OFF en toda la tienda" confunde al cliente y resta fuerza a la promo.
+  if (!bfActive) {
+    try { initPromoPopup(); } catch(e) { console.error('[Promo] Error de inicio:', e); }
+  }
 
   // Animación de rectángulo en nav
   setTimeout(() => {
@@ -55,12 +62,19 @@ export function renderHeader(container) {
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
       Entrega <strong>${SITE_CONFIG.DELIVERY_TIME}</strong> a ${SITE_CONFIG.DELIVERY_SCOPE}
     </div>
-    <div class="announcement-bar">
+    <div class="announcement-bar${bfActive ? ' bf-announcement-bar' : ''}">
       <div class="announcement-fade-container">
+        ${bfActive ? `
+        <span class="announce-item active">🔥 ¡APROVECHA EL BLACK KOS! 40% OFF en toda la tienda</span>
+        <span class="announce-item">⏰ VÁLIDO HASTA EL 30 DE NOVIEMBRE</span>
+        <span class="announce-item">🛒 Compra ahora y asegura tu descuento</span>
+        <span class="announce-item">📦 Envíos a nivel nacional rápidos y seguros</span>
+        ` : `
         <span class="announce-item active">🌟 Precios por caja incluyen IVA</span>
         <span class="announce-item">✨ Personaliza desde 2.000 unidades con tu marca</span>
         <span class="announce-item">💻 Compra fácil y rápido desde nuestra web</span>
         <span class="announce-item">📦 Envíos a nivel nacional rápidos y seguros</span>
+        `}
       </div>
     </div>
     <div class="header-glass-pill">

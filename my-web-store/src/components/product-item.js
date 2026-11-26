@@ -1,4 +1,5 @@
 import { formatMoney } from '../utils/format.js';
+import { bfBeforePrice } from '../utils/blackfriday.js';
 
 // Tope de espera del bulk-inventory. La promesa global la crea cada página, pero no
 // todas la resuelven; sin este tope una tarjeta se quedaría fija en "Consultando...".
@@ -27,23 +28,26 @@ export function productItemTemplate(p) {
   const imgSrc = (Array.isArray(p.images) && p.images[0]) || p.image || '/images/placeholder.svg';
   const qtyInputId = `v2-qty-${p.id}`;
   const skuAttr = p.codigo_siesa || p.sku || p.SKU || p.item_ext || p.codigo || '';
+  const bfBefore = bfBeforePrice(totalConIva);
 
   return /* html */`
     <article class="v2-card reveal" data-id="${p.id}" data-sku="${skuAttr}" onclick="if(!event.target.closest('button') && !event.target.closest('input')) { window.location.href='/product?id=${p.id}'; }">
       <div class="v2-card-img-wrap">
         <div class="v2-oos-badge" style="display: none;">AGOTADO</div>
+        <span class="bf-badge" aria-hidden="true">40%</span>
         <img class="product-img" src="${imgSrc}" alt="${p.name}" loading="lazy" onload="this.classList.add('loaded')" onerror="this.onerror=null;this.src='/images/placeholder.svg'">
         ${Array.isArray(p.images) && p.images.length > 1 ? `
           <button class="v2-img-nav prev">‹</button>
           <button class="v2-img-nav next">›</button>
         ` : ''}
       </div>
-      
+
       <div class="v2-card-body">
         <h3 class="v2-card-name">${p.name}</h3>
         <div class="v2-card-price">
           <p class="price" data-base-price="${unitPrice}" data-cantidad="${cantidadNum ?? ''}" data-codigo="${skuAttr}">
-            <span class="price-amount">$${formatMoney(totalConIva)}</span>
+            <span class="bf-price-old"><span class="bf-price-label">Antes</span>$${formatMoney(bfBefore)}</span>
+            <span class="price-amount bf-price-now"><span class="bf-price-label">Ahora</span>$${formatMoney(totalConIva)}</span>
             <span class="price-unit">${cantidadNum ? '/ ' + new Intl.NumberFormat('es-CO').format(cantidadNum) + ' und caja' : '/ caja'}</span>
             <span class="iva-tag">IVA incluido</span>
           </p>
@@ -247,7 +251,8 @@ export function attachDynamicPriceBehavior(rootEl) {
     const precioConIva = Math.round(precioCaja * 1.19);
     const hasCantidad = !!priceEl.getAttribute('data-cantidad');
     const labelTexto = hasCantidad ? '/ ' + new Intl.NumberFormat('es-CO').format(BOX_SIZE) + ' und caja' : '/ caja';
-    priceEl.innerHTML = '$' + fmt(precioConIva) + ` <span class="price-unit">${labelTexto}</span> <span class="iva-tag">IVA incluido</span>`;
+    const bfBefore = bfBeforePrice(precioConIva);
+    priceEl.innerHTML = `<span class="bf-price-old"><span class="bf-price-label">Antes</span>$${fmt(bfBefore)}</span> <span class="price-amount bf-price-now"><span class="bf-price-label">Ahora</span>$${fmt(precioConIva)}</span> <span class="price-unit">${labelTexto}</span> <span class="iva-tag">IVA incluido</span>`;
     priceEl.dataset.precioCaja = String(precioCaja);
     if (data?.escalonUsado) {
       priceEl.dataset.dynamicEscalon = String(data.escalonUsado);

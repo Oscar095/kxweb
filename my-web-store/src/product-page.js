@@ -3,6 +3,7 @@ import { renderCartDrawer } from './components/cart-drawer.js';
 import { cartService } from './services/cart-service.js';
 import { formatMoney } from './utils/format.js';
 import { SITE_CONFIG } from './utils/config.js';
+import { bfBeforePrice } from './utils/blackfriday.js';
 
 function parseProductDescription(text) {
   if (!text) return { subtitle: '', specsHtml: '', recommendationsHtml: '', brandHtml: '', remainingHtml: '' };
@@ -299,7 +300,8 @@ function renderProduct(p) {
   const precioCajaInicial = (Number.isFinite(unitario) && cantidadNum) ? (unitario * cantidadNum) : Number(p.price || 0);
   const precioConIvaInicial = Math.round(precioCajaInicial * 1.19);
   const labelTextoTop = cantidadNum ? '/ ' + new Intl.NumberFormat('es-CO').format(cantidadNum) + ' und caja' : '/ caja';
-  price.innerHTML = '$' + formatMoney(precioConIvaInicial) + ` <span style="font-size:0.75rem;color:#666;">${labelTextoTop}</span> <span style="font-size:0.7rem;color:#4CAF50;font-weight:600;">IVA incluido</span>`;
+  const bfBeforeInicial = bfBeforePrice(precioConIvaInicial);
+  price.innerHTML = `<span class="bf-price-old"><span class="bf-price-label">Antes</span>$${formatMoney(bfBeforeInicial)}</span> <span class="bf-price-now"><span class="bf-price-label">Ahora</span>$${formatMoney(precioConIvaInicial)}</span> <span style="font-size:0.75rem;color:#666;">${labelTextoTop}</span> <span style="font-size:0.7rem;color:#4CAF50;font-weight:600;">IVA incluido</span>`;
   price.dataset.codigo = p.codigo || '';
 
   // SEO: Update title and meta description dynamically
@@ -588,7 +590,8 @@ function renderProduct(p) {
       const precioConIva = Math.round(precioCaja * 1.19);
       const hasCantidadTop = !!(price.getAttribute('data-cantidad') || p.cantidad || p.Cantidad);
       const labelText = hasCantidadTop ? '/ ' + new Intl.NumberFormat('es-CO').format(BOX_SIZE) + ' und caja' : '/ caja';
-      price.innerHTML = '$' + formatMoney(precioConIva) + ` <span style="font-size:0.75rem;color:#666;">${labelText}</span> <span style="font-size:0.7rem;color:#4CAF50;font-weight:600;">IVA incluido</span>`;
+      const bfBeforeRecalc = bfBeforePrice(precioConIva);
+      price.innerHTML = `<span class="bf-price-old"><span class="bf-price-label">Antes</span>$${formatMoney(bfBeforeRecalc)}</span> <span class="bf-price-now"><span class="bf-price-label">Ahora</span>$${formatMoney(precioConIva)}</span> <span style="font-size:0.75rem;color:#666;">${labelText}</span> <span style="font-size:0.7rem;color:#4CAF50;font-weight:600;">IVA incluido</span>`;
       price.classList.remove('loading');
     } catch { price.classList.remove('loading'); }
   }
@@ -710,7 +713,8 @@ async function renderComplementaryProducts(currentProduct) {
       // Precio unitario aproximado o precio base
       let priceText = '';
       if (p.price) {
-        priceText = '$' + formatMoney(Math.round(Number(p.price) * 1.19));
+        const compNow = Math.round(Number(p.price) * 1.19);
+        priceText = `<span class="bf-price-old"><span class="bf-price-label">Antes</span>$${formatMoney(bfBeforePrice(compNow))}</span> <span class="bf-price-now"><span class="bf-price-label">Ahora</span>$${formatMoney(compNow)}</span>`;
       }
 
       // Enlace: asume que la vista de producto es product.html
