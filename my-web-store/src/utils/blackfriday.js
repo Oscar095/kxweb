@@ -4,6 +4,13 @@
 // "antes" es solo una referencia inflada para mostrar el -40% tachado.
 
 export const BF_CONFIG = {
+  // Interruptor maestro: mientras esté en false, Black Friday queda
+  // completamente apagado — sin importar la fecha, ?bf=1 en la URL o
+  // cualquier localStorage de pruebas que haya quedado guardado en algún
+  // navegador. Todo el código y los estilos quedan intactos en el repo,
+  // listos para la próxima campaña: solo hay que poner esto en true y
+  // actualizar las fechas de abajo.
+  enabled: false,
   start: '2026-11-27T00:00:00-05:00', // 27 nov 12:00am hora Colombia
   end: '2026-12-01T00:00:00-05:00',   // 1 dic 12:00am hora Colombia (fin del 30 nov)
   discount: 0.4,
@@ -13,8 +20,10 @@ export const BF_CONFIG = {
  * ¿Está activo el Black Friday ahora mismo?
  * Soporta override manual por URL para probar en local antes de la fecha real:
  *   ?bf=1 fuerza el tema encendido, ?bf=0 lo fuerza apagado.
+ * Ninguno de los dos funciona si BF_CONFIG.enabled es false.
  */
 export function isBlackFridayActive(now = new Date()) {
+  if (!BF_CONFIG.enabled) return false;
   try {
     if (typeof window !== 'undefined' && window.location && window.location.search) {
       const params = new URLSearchParams(window.location.search);

@@ -2,7 +2,7 @@ import { initChatbot } from './chatbot.js';
 import { SITE_CONFIG } from '../utils/config.js';
 import { initPromoPopup } from './promo-popup.js?v=999';
 import { getLangSwitchUrl } from '../utils/lang-switch.js';
-import { isBlackFridayActive, applyBlackFridayTheme } from '../utils/blackfriday.js';
+import { isBlackFridayActive, applyBlackFridayTheme } from '../utils/blackfriday.js?v=2';
 
 export function renderHeader(container) {
   applyBlackFridayTheme();

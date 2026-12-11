@@ -3,7 +3,7 @@ import { renderCartDrawer } from './components/cart-drawer.js';
 import { cartService } from './services/cart-service.js';
 import { formatMoney } from './utils/format.js';
 import { SITE_CONFIG } from './utils/config.js';
-import { bfBeforePrice } from './utils/blackfriday.js';
+import { bfBeforePrice } from './utils/blackfriday.js?v=2';
 
 function parseProductDescription(text) {
   if (!text) return { subtitle: '', specsHtml: '', recommendationsHtml: '', brandHtml: '', remainingHtml: '' };

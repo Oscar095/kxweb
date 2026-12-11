@@ -5,7 +5,7 @@ import { attachDynamicPriceBehavior } from './components/product-item.js';
 import { renderCartDrawer } from './components/cart-drawer.js';
 import { cartService } from './services/cart-service.js';
 import { formatMoney } from './utils/format.js';
-import { bfBeforePrice } from './utils/blackfriday.js';
+import { bfBeforePrice } from './utils/blackfriday.js?v=2';
 
 console.log('[KosXpress] app.js?v=38.0 (módulo) cargado');
 window._inventoryCache = window._inventoryCache || new Map();

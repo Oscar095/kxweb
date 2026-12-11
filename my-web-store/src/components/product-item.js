@@ -1,5 +1,5 @@
 import { formatMoney } from '../utils/format.js';
-import { bfBeforePrice } from '../utils/blackfriday.js';
+import { bfBeforePrice } from '../utils/blackfriday.js?v=2';
 
 // Tope de espera del bulk-inventory. La promesa global la crea cada página, pero no
 // todas la resuelven; sin este tope una tarjeta se quedaría fija en "Consultando...".
